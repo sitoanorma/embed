@@ -1,0 +1,94 @@
+/* @sitoanorma/embed: specificità zero (:where), da personalizzare con le variabili --sa-embed-* o con regole del sito. */
+:where(sa-embed) {
+  --sa-embed-bg: #e8eaed;
+  --sa-embed-fg: #1f2328;
+  --sa-embed-muted: #4a5058;
+  --sa-embed-radius: 8px;
+  --sa-embed-button-bg: #1f2328;
+  --sa-embed-button-fg: #ffffff;
+  --sa-embed-focus: #1a56db;
+  --sa-embed-font: inherit;
+  display: block;
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: var(--sa-embed-aspect, 16 / 9);
+  border-radius: var(--sa-embed-radius);
+  overflow: hidden;
+  background: var(--sa-embed-bg);
+  color: var(--sa-embed-fg);
+  font-family: var(--sa-embed-font);
+}
+:where(sa-embed) :where(iframe) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+:where(sa-embed) :where(.sa-embed__ph) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 1em;
+  text-align: center;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgb(0 0 0 / 0.03) 14px 28px),
+    var(--sa-embed-bg);
+  overflow: auto;
+}
+:where(sa-embed) :where(.sa-embed__poster) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+}
+:where(sa-embed) :where(.sa-embed__ph > :not(.sa-embed__poster)) {
+  position: relative;
+  margin: 0;
+  max-inline-size: 42em;
+}
+:where(sa-embed) :where(.sa-embed__title) {
+  font-weight: 600;
+}
+:where(sa-embed) :where(.sa-embed__text) {
+  font-size: 0.875em;
+  color: var(--sa-embed-muted);
+}
+:where(sa-embed) :where(.sa-embed__load) {
+  font: inherit;
+  padding: 0.6em 1.2em;
+  border: 0;
+  border-radius: calc(var(--sa-embed-radius) / 2);
+  background: var(--sa-embed-button-bg);
+  color: var(--sa-embed-button-fg);
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+:where(sa-embed) :where(.sa-embed__load:hover) {
+  opacity: 0.88;
+}
+:where(sa-embed) :where(.sa-embed__always) {
+  font: inherit;
+  font-size: 0.875em;
+  padding: 0.25em;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+:where(sa-embed) :where(button:focus-visible) {
+  outline: 3px solid var(--sa-embed-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(sa-embed) :where(*) {
+    transition: none;
+    animation: none;
+  }
+}

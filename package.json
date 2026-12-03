@@ -1,0 +1,86 @@
+{
+  "name": "@sitoanorma/embed",
+  "version": "0.14.0",
+  "description": "Embed di YouTube, Vimeo, Google Maps e altri servizi che si caricano solo dopo il consenso o il clic, senza richieste esterne prima.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/embed.esm.js",
+  "module": "./dist/embed.esm.js",
+  "types": "./dist/types/index.d.ts",
+  "unpkg": "./dist/embed.min.js",
+  "jsdelivr": "./dist/embed.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/embed.esm.js"
+    },
+    "./url": {
+      "types": "./dist/types/url.d.ts",
+      "import": "./dist/url.js"
+    },
+    "./element": {
+      "types": "./dist/types/element-entry.d.ts",
+      "import": "./dist/element.js"
+    },
+    "./min": {
+      "types": "./dist/types/script.d.ts",
+      "default": "./dist/embed.min.js"
+    },
+    "./css": {
+      "types": "./dist/types/css.d.ts",
+      "default": "./dist/embed.css"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/embed.esm.js",
+    "./dist/embed.min.js",
+    "./dist/embed.css"
+  ],
+  "keywords": [
+    "sitoanorma",
+    "embed",
+    "youtube",
+    "vimeo",
+    "google-maps",
+    "facade",
+    "consent",
+    "cookie",
+    "gdpr",
+    "web-component",
+    "data-legal"
+  ],
+  "homepage": "https://sitoanorma.it",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SitoANorma/pacchetti.git",
+    "directory": "packages/embed"
+  },
+  "bugs": {
+    "url": "https://github.com/SitoANorma/pacchetti/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:unit": "node --test test/unit/",
+    "test:browser": "node --test --test-concurrency=1 test/browser/",
+    "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:browser"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Magazzini UFO"
+}
