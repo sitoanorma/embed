@@ -63,17 +63,16 @@
   "homepage": "https://sitoanorma.it",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SitoANorma/pacchetti.git",
-    "directory": "packages/embed"
+    "url": "git+https://github.com/sitoanorma/embed.git"
   },
   "bugs": {
-    "url": "https://github.com/SitoANorma/pacchetti/issues"
+    "url": "https://github.com/sitoanorma/embed/issues"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test:unit": "node --test test/unit/",
-    "test:browser": "node --test --test-concurrency=1 test/browser/",
+    "test:unit": "node --test \"test/unit/**/*.test.*\"",
+    "test:browser": "node --test --test-concurrency=1 \"test/browser/**/*.test.*\"",
     "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:browser"
   },
   "engines": {
@@ -82,5 +81,12 @@
   "publishConfig": {
     "access": "public"
   },
-  "author": "Magazzini UFO"
+  "author": "Magazzini UFO",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "axe-core": "4.13.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.63.0",
+    "typescript": "6.0.3"
+  }
 }

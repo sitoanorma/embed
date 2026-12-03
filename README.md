@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=embed">
-    <img src="https://raw.githubusercontent.com/SitoANorma/cookie-banner/main/.github/logo.svg" alt="SitoANorma" width="72" height="72">
+    <img src="https://raw.githubusercontent.com/sitoanorma/embed/main/.github/logo.svg" alt="SitoANorma" width="72" height="72">
   </a>
 </p>
 
@@ -18,7 +18,7 @@
 
 - **Nessuna richiesta a terze parti** prima del clic o del consenso: niente iframe, niente miniature remote.
 - **Consenso puntuale**: «Carica il video» carica solo quell'embed; «Accetta sempre» salva il consenso nel banner.
-- **Compatibile con [@sitoanorma/cookie-banner](https://github.com/SitoANorma/cookie-banner)** e con lo standard `data-legal`; funziona anche senza banner.
+- **Compatibile con [@sitoanorma/cookie-banner](https://github.com/sitoanorma/cookie-banner)** e con lo standard `data-legal`; funziona anche senza banner.
 - **Accessibile**: pulsanti veri, focus gestito, iframe con `title`, rispetto di `prefers-reduced-motion`.
 - **Stilabile**: DOM normale (niente shadow DOM), CSS a specificità zero, variabili `--sa-embed-*`. Circa 4 KB gzip.
 

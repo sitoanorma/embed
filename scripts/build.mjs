@@ -6,7 +6,7 @@ import { readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const banner = `/*! @sitoanorma/embed ${pkg.version} | MIT | https://github.com/SitoANorma/pacchetti */`;
+const banner = `/*! @sitoanorma/embed ${pkg.version} | MIT | https://github.com/sitoanorma/embed */`;
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 
