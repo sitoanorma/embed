@@ -73,7 +73,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:unit": "node --test \"test/unit/**/*.test.*\"",
     "test:browser": "node --test --test-concurrency=1 \"test/browser/**/*.test.*\"",
-    "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:browser"
+    "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:browser",
+    "prepublishOnly": "npm run build"
   },
   "engines": {
     "node": ">=22.18"
