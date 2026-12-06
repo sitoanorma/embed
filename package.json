@@ -2,7 +2,7 @@
   "name": "@sitoanorma/embed",
   "version": "0.14.0",
   "description": "Embed di YouTube, Vimeo, Google Maps e altri servizi che si caricano solo dopo il consenso o il clic, senza richieste esterne prima.",
-  "license": "MIT",
+  "license": "FSL-1.1-MIT",
   "type": "module",
   "main": "./dist/embed.esm.js",
   "module": "./dist/embed.esm.js",

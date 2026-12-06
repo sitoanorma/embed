@@ -8,12 +8,12 @@
 
 <p align="center">
   Embed di YouTube, Vimeo, Google Maps e altri servizi che si caricano solo dopo il consenso o un clic.<br>
-  Un progetto open source di <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=embed"><strong>SitoANorma</strong></a>. Nessuna richiesta esterna prima della scelta del visitatore.
+  Un progetto source-available di <a href="https://sitoanorma.it/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=embed"><strong>SitoANorma</strong></a>. Nessuna richiesta esterna prima della scelta del visitatore.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@sitoanorma/embed"><img src="https://img.shields.io/npm/v/@sitoanorma/embed?color=1a56db" alt="npm"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/npm/l/@sitoanorma/embed?color=1a56db" alt="Licenza MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/npm/l/@sitoanorma/embed?color=1a56db" alt="Licenza FSL-1.1-MIT"></a>
 </p>
 
 - **Nessuna richiesta a terze parti** prima del clic o del consenso: niente iframe, niente miniature remote.
@@ -168,4 +168,4 @@ import type {} from '@sitoanorma/embed/react';
 
 ## Licenza
 
-MIT © [Magazzini UFO](https://magazziniufo.it)
+Source-available ([FSL-1.1-MIT](LICENSE)) © [Magazzini UFO](https://magazziniufo.it): uso libero sui propri siti e progetti, vietato offrirlo come prodotto o servizio concorrente; ogni versione diventa MIT dopo 2 anni.
