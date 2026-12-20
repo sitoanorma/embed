@@ -6,7 +6,7 @@ import { readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const banner = `/*! @sitoanorma/embed ${pkg.version} | MIT | https://github.com/sitoanorma/embed */`;
+const banner = `/*! @sitoanorma/embed ${pkg.version} | PolyForm Shield 1.0.0 https://polyformproject.org/licenses/shield/1.0.0 | https://github.com/sitoanorma/embed */`;
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 
