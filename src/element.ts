@@ -153,7 +153,6 @@ function createClass(): CustomElementConstructor {
         f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
         if (this.provider === 'youtube' || this.provider === 'vimeo') {
           f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-          f.allowFullscreen = true;
         }
         if (this.service) f.setAttribute('data-legal-service', this.service);
         this.append(f);
