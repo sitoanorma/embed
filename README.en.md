@@ -72,7 +72,7 @@ Embeds loaded by a click stay until the next page.
 | `q` | address or place | Google Maps |
 | `src` | iframe URL | `generic`, or a Google Maps embed URL |
 | `title` | text | placeholder and iframe title (recommended) |
-| `category` | `marketing`, `analytics`, `preferences` | consent category, default `marketing` |
+| `category` | `marketing`, `analytics`, `preferences` | consent category, default `marketing`; with several, all are required |
 | `poster` | local image | ignored when on another domain |
 | `aspect` | e.g. `16/9`, `4/3` | default `16/9`, `4/3` for maps |
 | `start` | seconds | YouTube and Vimeo |

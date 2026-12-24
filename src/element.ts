@@ -25,6 +25,8 @@ export interface DefineOptions {
   tag?: string;
   /** Inserisce nel documento il CSS di base (predefinito true; a specificità zero, si sovrascrive con qualsiasi regola). */
   css?: boolean;
+  /** Nonce CSP per lo <style> inserito. La build per <script> usa quello del proprio tag. */
+  nonce?: string;
 }
 
 const consentApi = (): ConsentApi | undefined => {
@@ -32,10 +34,11 @@ const consentApi = (): ConsentApi | undefined => {
   return api && typeof api.has === 'function' ? api : undefined;
 };
 
-function injectCss(doc: Document): void {
+function injectCss(doc: Document, nonce?: string): void {
   if (doc.querySelector('style[data-sa-embed]')) return;
   const style = doc.createElement('style');
   style.setAttribute('data-sa-embed', '');
+  if (nonce) style.nonce = nonce;
   style.textContent = css;
   (doc.head || doc.documentElement).prepend(style);
 }
@@ -53,8 +56,14 @@ function createClass(): CustomElementConstructor {
       return isProvider(p) ? p : 'generic';
     }
 
+    /** Categorie richieste: con più di una servono tutte, come per gli elementi bloccati dal banner. */
+    get categories(): string[] {
+      const list = (this.getAttribute('data-legal-category') || this.getAttribute('category') || '').split(/\s+/).filter(Boolean);
+      return list.length ? list : ['marketing'];
+    }
+
     get category(): string {
-      return (this.getAttribute('data-legal-category') || this.getAttribute('category') || 'marketing').trim().split(/\s+/)[0] || 'marketing';
+      return this.categories[0]!;
     }
 
     get service(): string {
@@ -120,7 +129,7 @@ function createClass(): CustomElementConstructor {
     /** Segue lo stato del consenso. Restituisce true se ha già disegnato. */
     private sync(): boolean {
       const api = consentApi();
-      const granted = this.hasAttribute(ACTIVE) || (!!api && safeHas(api, this.category));
+      const granted = this.hasAttribute(ACTIVE) || (!!api && this.categories.every((c) => safeHas(api, c)));
       if (granted && !this.loadedBy) {
         this.load('consent');
         return true;
@@ -162,6 +171,7 @@ function createClass(): CustomElementConstructor {
 
       const ph = doc.createElement('div');
       ph.className = 'sa-embed__ph';
+      ph.setAttribute('data-legal-placeholder', this.service);
       const providerName = PROVIDER_NAMES[this.provider] || this.getAttribute('provider-name') || '';
       ph.setAttribute('role', 'group');
       ph.setAttribute('aria-label', [title, providerName].filter(Boolean).join(' – ') || t.frameTitle);
@@ -187,12 +197,13 @@ function createClass(): CustomElementConstructor {
       btn.addEventListener('click', () => this.load('click'));
       ph.append(btn);
       const api = consentApi();
-      if (api && typeof api.set === 'function') {
-        const cat = this.category;
-        const always = el(doc, 'button', 'sa-embed__always', format(t.always, { category: t.categories[cat] || cat })) as HTMLButtonElement;
+      const cats = this.categories;
+      // Una categoria scritta male non si può salvare: il banner registrerebbe un rifiuto di tutto.
+      if (api && typeof api.set === 'function' && cats.every((c) => Object.hasOwn(t.categories, c))) {
+        const always = el(doc, 'button', 'sa-embed__always', format(t.always, { category: cats.map((c) => t.categories[c]).join(' + ') })) as HTMLButtonElement;
         always.type = 'button';
         always.addEventListener('click', () => {
-          api.set({ [cat]: true });
+          api.set(Object.fromEntries(cats.map((c) => [c, true])));
           this.sync();
         });
         ph.append(always);
@@ -231,7 +242,7 @@ function isLocal(src: string, doc: Document): boolean {
 /** Registra l'elemento (una volta sola; nessun effetto fuori dal browser). */
 export function defineEmbed(options: DefineOptions = {}): void {
   if (typeof window === 'undefined' || typeof customElements === 'undefined') return;
-  if (options.css !== false) injectCss(document);
+  if (options.css !== false) injectCss(document, options.nonce);
   const tag = options.tag || TAG;
   if (!customElements.get(tag)) customElements.define(tag, createClass());
 }

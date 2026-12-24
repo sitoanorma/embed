@@ -72,7 +72,7 @@ tornano segnaposto. Quelli caricati con un clic restano fino al cambio di pagina
 | `q` | indirizzo o luogo | Google Maps |
 | `src` | indirizzo dell'iframe | `generic`, oppure un URL di incorporamento di Google Maps |
 | `title` | testo | titolo del segnaposto e dell'iframe (consigliato) |
-| `category` | `marketing`, `analytics`, `preferences` | categoria del consenso, predefinita `marketing` |
+| `category` | `marketing`, `analytics`, `preferences` | categoria del consenso, predefinita `marketing`, se sono più d'una servono tutte |
 | `poster` | immagine locale | ignorata se è su un altro dominio |
 | `aspect` | es. `16/9`, `4/3` | predefinito `16/9`, `4/3` per le mappe |
 | `start` | secondi | YouTube e Vimeo |

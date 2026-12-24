@@ -1,6 +1,6 @@
 {
   "name": "@sitoanorma/embed",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Embed di YouTube, Vimeo, Google Maps e altri servizi che si caricano solo dopo il consenso o il clic, senza richieste esterne prima.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",

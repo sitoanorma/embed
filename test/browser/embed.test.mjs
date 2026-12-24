@@ -51,6 +51,7 @@ test('«Accetta sempre» chiama legalConsent.set e attiva tutti gli embed della 
   const { page, context, external } = await pageWith(env, { before: fakeBanner({}), body: YT + VIMEO });
   await settle(page);
   assert.deepEqual(external, []);
+  assert.deepEqual(await page.locator('.sa-embed__ph').evaluateAll((l) => l.map((e) => e.getAttribute('data-legal-placeholder'))), ['youtube', 'vimeo']);
   assert.equal((await page.textContent('#yt .sa-embed__always')).trim(), 'Accetta sempre per marketing');
   await page.click('#yt .sa-embed__always');
   await settle(page);
@@ -60,6 +61,21 @@ test('«Accetta sempre» chiama legalConsent.set e attiva tutti gli embed della 
   await page.evaluate(() => window.legalConsent.set({ marketing: false }));
   await settle(page, 100);
   assert.equal(await page.locator('iframe').count(), 0, 'revoca: tornano i segnaposto');
+  await context.close();
+});
+
+test('più categorie: servono tutte; con una categoria sconosciuta «Accetta sempre» non c\'è', async () => {
+  const body = '<sa-embed id="due" provider="vimeo" video-id="76979871" category="analytics marketing"></sa-embed><sa-embed id="ignota" provider="vimeo" video-id="76979872" category="pubblicita"></sa-embed>';
+  const { page, context, external } = await pageWith(env, { before: fakeBanner({ analytics: true }), body });
+  await settle(page);
+  assert.equal(await page.locator('iframe').count(), 0);
+  assert.deepEqual(external, []);
+  assert.equal(await page.locator('#ignota .sa-embed__always').count(), 0);
+  assert.equal((await page.textContent('#due .sa-embed__always')).trim(), 'Accetta sempre per statistiche + marketing');
+  await page.click('#due .sa-embed__always');
+  await settle(page);
+  assert.equal(await page.locator('#due iframe').count(), 1);
+  assert.equal(await page.locator('#ignota iframe').count(), 0);
   await context.close();
 });
 

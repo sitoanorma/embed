@@ -86,7 +86,7 @@ export function embedUrl(provider: Provider, opts: EmbedOptions = {}): string {
     case 'maps': {
       if (opts.src) {
         const u = httpUrl(opts.src, 'maps');
-        if (!/(^|\.)google\.[a-z.]+$/.test(u.hostname)) throw new TypeError('maps: src deve essere un indirizzo di Google Maps');
+        if (!/(^|\.)google\.(com|[a-z]{2}|(com|co)\.[a-z]{2})$/.test(u.hostname)) throw new TypeError('maps: src deve essere un indirizzo di Google Maps');
         return u.href;
       }
       const q = String(opts.q ?? '').trim();

@@ -33,7 +33,8 @@ test('maps: output=embed senza chiave API, q codificato, zoom limitato', () => {
 test('maps: src già pronto solo da Google', () => {
   const src = 'https://www.google.com/maps/embed?pb=!1m18';
   assert.equal(embedUrl('maps', { src }), src);
-  assert.throws(() => embedUrl('maps', { src: 'https://evil.example/maps' }), TypeError);
+  assert.equal(embedUrl('maps', { src: 'https://maps.google.co.uk/maps?q=x' }), 'https://maps.google.co.uk/maps?q=x');
+  for (const src of ['https://evil.example/maps', 'https://google.evil.com/maps', 'https://www.google.com.evil.it/maps', 'https://evilgoogle.com/maps']) assert.throws(() => embedUrl('maps', { src }), TypeError, src);
 });
 
 test('generic: solo http e https', () => {
