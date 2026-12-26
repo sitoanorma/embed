@@ -9,6 +9,7 @@
 - CSP con nonce: lo stile inserito usa il nonce del tag `<script>`, oppure `defineEmbed({ nonce })`.
 - Tolto `allowfullscreen` dagli iframe: basta `fullscreen` in `allow`, e Chrome non avvisa più in console.
 - Licenza: da MIT a PolyForm Shield 1.0.0 (codice visibile, uso libero anche nei siti dei clienti, vietati i prodotti concorrenti). Le versioni già pubblicate su npm restano MIT.
+- Autore «SitoANorma» nel `package.json`; titolare dei diritti EDX Media SRLS nel `LICENSE` (riga `Required Notice`).
 
 ## 0.14.0
 
