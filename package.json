@@ -82,7 +82,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "author": "Magazzini UFO",
+  "author": "SitoANorma",
   "devDependencies": {
     "@types/node": "^24.0.0",
     "axe-core": "4.13.0",
